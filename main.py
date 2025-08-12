@@ -1,17 +1,26 @@
-def get_book_text(filepath):
-    with open(filepath) as f:
-        file_contents = f.read()
-    return file_contents
+from stats import get_book_text, get_num_words, get_num_character, chars_dict_to_sorted_list
+
 def main():
-    book_path = get_book_text("books/frankenstein.txt")
-    num_words = count_words(book_path)
-    print (f"{num_words} words found in the document")
+    book_path = "books/frankenstein.txt"
 
-def count_words(book_text):
-    text = book_text.split()
-    num_words = len(text)
-    return num_words
+    print("============ BOOKBOT ============")
+    print(f"Analyzing book found at {book_path}...")
 
+    book_text = get_book_text(book_path)
 
+    # Word count
+    print("----------- Word Count ----------")
+    word_count = get_num_words(book_text)
+    print(f"Found {word_count} total words")
 
-main()
+    # Character count
+    print("--------- Character Count -------")
+    char_counts_dict = get_num_character(book_text)
+    sorted_char_list = chars_dict_to_sorted_list(char_counts_dict)
+    for entry in sorted_char_list:
+        print(f"{entry['char']}: {entry['num']}")
+
+    print("============= END ===============")
+
+if __name__ == "__main__":
+    main()
